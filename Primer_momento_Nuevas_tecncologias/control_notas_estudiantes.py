@@ -24,3 +24,32 @@ def registrar_nota():
     else:
         print("Estudiante no entrado. ")
             
+def menu():
+    while True:
+        print(
+            '''
+            ---------- Control de notas para estdudiantes -----------
+            1. Registrar Estudiante.
+            2. Registrar nota. 
+            3. ver promedios y estado de aprobacion.
+            4. Salir
+            ---------------------------------------------------------
+            '''
+        )
+        opcion = input("Digite el numero (1, 2, 3 o 4) de la opcion a la cual quieres ingresar: ")
+        match opcion:
+            case "1":
+                registrar_estudiante()
+                print("Registro guardado exitosamente. ")
+            case "2":
+                registrar_nota()
+            case "3":
+                print("promedios")
+            case "4":
+                print("Saliendo del menu... hasta pronto. ")
+                break
+            case _:
+                print("Opcion invalida, por favor intente nuevamente digitando una opcion correcta. ")
+
+if __name__ == "__main__":
+    menu()
