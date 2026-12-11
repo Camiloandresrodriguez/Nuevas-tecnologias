@@ -1,3 +1,6 @@
+from colorama import Fore, Back, Style, init
+init(autoreset=True)
+
 estudiantes = []
 
 def registrar_estudiante():
@@ -19,11 +22,34 @@ def registrar_nota():
         if id_estudiante_nota == estudiante["id"]:
             nota = float(input("Digite la calificación para el estudiante: "))
             estudiante["notas"].append(nota)
-            print("Nota guardada exitosamente. ")
+            print(Fore.GREEN + "Nota guardada exitosamente. ")
             break
     else:
-        print("Estudiante no entrado. ")
-            
+        print(Fore.RED + "Estudiante no encontrado. ")
+
+def ver_promedios():
+    if not estudiantes:
+        print(Fore.RED + "No hay estudiantes registrados.")
+        return
+    for estudiante in estudiantes:
+        if estudiante["notas"]:
+            promedio = sum(estudiante["notas"]) / len(estudiante["notas"])
+            print(Fore.GREEN + f"Estudiante: {estudiante['nombre']} {estudiante['apellido']}, Promedio: {promedio:.2f}")
+        else:
+            print(Fore.RED + f"Estudiante: {estudiante['nombre']} {estudiante['apellido']}, Promedio: No hay notas registradas.")
+
+def estado_aprobacion():
+    if not estudiantes:
+        print(Fore.RED + "No hay estudiantes registrados.")
+        return
+    for estudiante in estudiantes:
+        if estudiante["notas"]:
+            promedio = sum(estudiante["notas"]) / len(estudiante["notas"])
+            estado = "Aprobado" if promedio >= 3.0 else "Reprobado"
+            print(Fore.GREEN + f"Estudiante: {estudiante['nombre']} {estudiante['apellido']}, Estado: {estado}")
+        else:
+            print(Fore.RED + f"Estudiante: {estudiante['nombre']} {estudiante['apellido']}, Estado: No hay notas registradas.")
+
 def menu():
     while True:
         print(
@@ -31,25 +57,30 @@ def menu():
             ---------- Control de notas para estdudiantes -----------
             1. Registrar Estudiante.
             2. Registrar nota. 
-            3. ver promedios y estado de aprobacion.
-            4. Salir
+            3. calcular y ver promedios.
+            4. estado de aprobacion
+            5. Salir
             ---------------------------------------------------------
             '''
         )
-        opcion = input("Digite el numero (1, 2, 3 o 4) de la opcion a la cual quieres ingresar: ")
+        opcion = input("Digite el numero (1, 2, 3, 4 o 5) de la opcion a la cual quieres ingresar: ")
         match opcion:
             case "1":
                 registrar_estudiante()
-                print("Registro guardado exitosamente. ")
+                print(Fore.GREEN + "Registro guardado exitosamente. ")
             case "2":
                 registrar_nota()
             case "3":
-                print("promedios")
+                ver_promedios()
             case "4":
-                print("Saliendo del menu... hasta pronto. ")
+                estado_aprobacion()
+            case "5":   
+                print(Fore.GREEN + "Saliendo del menu... hasta pronto. ")
                 break
             case _:
-                print("Opcion invalida, por favor intente nuevamente digitando una opcion correcta. ")
+                print(Fore.RED + "Opcion invalida, por favor intente nuevamente digitando una opcion correcta. ")
+
+        input(Fore.YELLOW + "\nPresione Enter para volver al menú..." + Style.RESET_ALL)
 
 if __name__ == "__main__":
     menu()
